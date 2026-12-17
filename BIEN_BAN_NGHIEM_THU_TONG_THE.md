@@ -8,9 +8,9 @@
 ## 1. Thông tin dự án
 
 - **Tên đề tài:** Xây dựng ứng dụng Windows Forms quản lý hoạt động xét nghiệm y tế tại phòng khám
-- **Solution:** `D:\Quản Lí Xét Nghiệm\QL_XetNghiem.sln`
-- **Project:** `D:\Quản Lí Xét Nghiệm\QL_XetNghiem\QL_XetNghiem.csproj`
-- **Database:** `QL_XETNGHIEM` trên Server `DESKTOP-5I1IV8P`
+- **Solution:** `QL_XetNghiem.sln`
+- **Project:** `QL_XetNghiem/QL_XetNghiem.csproj`
+- **Database:** `QL_XETNGHIEM` trên `<SQL Server cục bộ>`
 
 ---
 
@@ -68,10 +68,10 @@
 ## 6. Đối chiếu Database và Bằng chứng
 
 - **Báo cáo nguồn:**
-  - `D:\Quản Lí Xét Nghiệm\BAO_CAO_KIEM_THU_GIAI_DOAN_16.md`
-  - `D:\Quản Lí Xét Nghiệm\BAO_CAO_NGHIEM_THU_UI_GIAI_DOAN_16.md`
-- **Ảnh chụp màn hình UI thực tế:** Đủ **13 file `.png`** tại `C:\Users\Hii\.gemini\antigravity\brain\6ee36c4d-5e62-4ec6-83fb-f1e844afa325\scratch\ui_screenshots\`.
-- **Backup SQL Server:** Thực hiện `BACKUP DATABASE [QL_XETNGHIEM]` và `RESTORE VERIFYONLY` thành công tại `D:\Program Files\Microsoft SQL Server\MSSQL16.MSSQLSERVER\MSSQL\Backup\QL_XETNGHIEM_preW05.bak` *(lưu ý: tài khoản Windows hiện tại không có quyền NTFS đọc trực tiếp thư mục `MSSQL\Backup`, việc xác thực file `.bak` được thực hiện qua lệnh `RESTORE VERIFYONLY` của SQL Server)*.
+  - `BAO_CAO_KIEM_THU_GIAI_DOAN_16.md`
+  - `BAO_CAO_NGHIEM_THU_UI_GIAI_DOAN_16.md`
+- **Ảnh chụp màn hình UI thực tế:** Đủ **13 file `.png`** tại `<Thư mục lưu ảnh chụp nghiệm thu UI cục bộ>`.
+- **Backup SQL Server:** Thực hiện `BACKUP DATABASE [QL_XETNGHIEM]` và `RESTORE VERIFYONLY` thành công tại `<Thư mục Backup mặc định của SQL Server>\QL_XETNGHIEM_preW05.bak` *(lưu ý: tài khoản Windows hiện tại không có quyền NTFS đọc trực tiếp thư mục `MSSQL\Backup`, việc xác thực file `.bak` được thực hiện qua lệnh `RESTORE VERIFYONLY` của SQL Server)*.
 - **Toàn vẹn dữ liệu sau toàn bộ quá trình nghiệm thu:**
   - `BenhNhan`: 10 | `ChiTietPhieuXetNghiem`: 4 | `HoaDon`: 2 | `KetQuaXetNghiem`: 3 | `LoaiXetNghiem`: 8 | `MauXetNghiem`: 2 | `NhanVien`: 5 | `PhieuXetNghiem`: 3 | `TaiKhoan`: 3 (khớp 100% baseline).
   - 7 mã thử `W05` (`BN11`, `P04`, `M03`, `M04`, `K04`, `K05`, `HD03`): đã cleanup sạch (`COUNT(*) = 0`).
@@ -103,7 +103,7 @@
 
 ## 10. Đánh giá mức độ sẵn sàng demo & Rủi ro khi trình bày
 
-- **Rủi ro kết nối SQL Server:** Nếu máy trình chiếu khác server `DESKTOP-5I1IV8P` hoặc dịch vụ SQL Server chưa chạy, cần cập nhật `App.config` trước khi mở app.
+- **Rủi ro kết nối SQL Server:** Nếu máy trình chiếu khác cấu hình server trong `App.config` hoặc dịch vụ SQL Server chưa chạy, cần cập nhật `App.config` trước khi mở app.
 - **Rủi ro nhập liệu khi demo:** Nếu demo tạo thêm dữ liệu mới (bệnh nhân, phiếu, mẫu, kết quả, hóa đơn), các số liệu thống kê/tra cứu sẽ thay đổi theo dữ liệu mới; nên dùng tên/mã rõ ràng hoặc giữ bản backup `.bak` để khôi phục về trạng thái mẫu sạch sau khi demo.
 - **Rủi ro màn hình máy chiếu DPI cao:** Do `U04.DPI` chưa kiểm thử ở mức DPI khác 100%, nên kiểm tra nhanh hiển thị trên màn hình/máy chiếu trước giờ bảo vệ.
 
@@ -112,7 +112,7 @@
 ## 11. Danh sách việc cần chuẩn bị trước khi bảo vệ
 
 1. Kiểm tra dịch vụ SQL Server (`MSSQLSERVER`) đang chạy và kết nối được tới `QL_XETNGHIEM`.
-2. Chuẩn bị sẵn 3 tài khoản demo (`admin` / `Demo123`, `tiepnhan` / `Demo123`, `xetnghiem` / `Demo123`).
+2. Chuẩn bị sẵn 3 tài khoản demo (`admin`, `tiepnhan`, `xetnghiem` — `[Đã ẩn thông tin đăng nhập demo]`).
 3. Chạy thử 1 lượt ứng dụng trên đúng màn hình/máy chiếu sẽ dùng để bảo vệ.
 4. Chuẩn bị kịch bản demo xuyên suốt (Tiếp nhận bệnh nhân → Lập phiếu → Kỹ thuật viên lấy mẫu & nhập kết quả → Tiếp nhận lập & thanh toán hóa đơn → Admin tra cứu & xem/in thống kê).
 5. Chuẩn bị giải thích rõ 2 giới hạn thiết kế đã thống nhất: mật khẩu rõ cho mục đích demo và chưa có hoàn tiền / chuyển tay sang `Đã trả kết quả`.

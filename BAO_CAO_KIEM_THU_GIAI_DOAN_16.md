@@ -1,8 +1,8 @@
 # BÁO CÁO KIỂM THỬ TỔNG THỂ, HỒI QUY VÀ NGHIỆM THU — GIAI ĐOẠN 16
 
 **Đề tài:** Xây dựng ứng dụng Windows Forms quản lý hoạt động xét nghiệm y tế tại phòng khám  
-**Solution:** `D:\Quản Lí Xét Nghiệm\QL_XetNghiem.sln`  
-**Project:** `D:\Quản Lí Xét Nghiệm\QL_XetNghiem\QL_XetNghiem.csproj`  
+**Solution:** `QL_XetNghiem.sln`  
+**Project:** `QL_XetNghiem/QL_XetNghiem.csproj`  
 **Ngày lập báo cáo:** 2026-12-17
 
 ---
@@ -11,7 +11,7 @@
 
 - **Công nghệ:** C# Windows Forms, .NET Framework 4.7.2, ADO.NET (`System.Data.SqlClient`), `System.Windows.Forms.DataVisualization`, `System.Drawing.Printing`.
 - **Trình biên dịch:** `MSBuild.exe` (Visual Studio Community 2026).
-- **Cơ sở dữ liệu:** SQL Server `16.00.1000`, Server `DESKTOP-5I1IV8P`, Database `QL_XETNGHIEM` (Windows Authentication).
+- **Cơ sở dữ liệu:** SQL Server `16.00.1000`, Server `<SQL Server cục bộ>`, Database `QL_XETNGHIEM` (Windows Authentication).
 - **Phạm vi:** Toàn bộ 12 Forms, 11 lớp DAL và 10 Models từ Giai đoạn 1 đến Giai đoạn 15 (`frmDangNhap`, `frmMain`, `frmBenhNhan`, `frmNhanVien`, `frmLoaiXetNghiem`, `frmPhieuXetNghiem`, `frmMauXetNghiem`, `frmKetQuaXetNghiem`, `frmHoaDon`, `frmTaiKhoan`, `frmTraCuu`, `frmThongKe`).
 
 ---
@@ -34,14 +34,14 @@
 
 - **Lệnh:** `MSBuild QL_XetNghiem.sln /t:Rebuild /p:Configuration=Debug /v:minimal /nologo`
 - **Kết quả:** **Thành công** (`EXITCODE = 0`, **0 Errors, 0 Warnings**).
-- **Đầu ra:** `D:\Quản Lí Xét Nghiệm\QL_XetNghiem\bin\Debug\QL_XetNghiem.exe`.
+- **Đầu ra:** `QL_XetNghiem/bin/Debug/QL_XetNghiem.exe`.
 
 ---
 
 ## 4. Chi tiết kết quả kiểm thử tự động (69/69 PASS)
 
 ### 4.1. Nhóm Auto-RO (`R01–R07` — 27/27 PASS, 0 FAIL)
-- **`R01` (Đăng nhập & Session):** Đăng nhập thành công 3 tài khoản mẫu (`admin`, `tiepnhan`, `xetnghiem`); từ chối sai mật khẩu phân biệt hoa/thường (`demo123`) và tài khoản không tồn tại (`3/3 PASS`).
+- **`R01` (Đăng nhập & Session):** Đăng nhập thành công 3 tài khoản mẫu (`admin`, `tiepnhan`, `xetnghiem`); từ chối sai mật khẩu phân biệt hoa/thường (`[Đã ẩn thông tin đăng nhập demo]`) và tài khoản không tồn tại (`3/3 PASS`).
 - **`R02` (Phân quyền `frmMain`):** Kiểm tra trạng thái hiển thị của 10 nút chức năng cho cả 3 vai trò `Admin`, `TiepNhan`, `XetNghiem` (`3/3 PASS`).
 - **`R03` (Hồi quy khởi tạo 12 Forms):** `CreateControl()` và `OnLoad` sạch cho toàn bộ 12 form (`frmDangNhap`, `frmMain`, `frmBenhNhan`, `frmNhanVien`, `frmLoaiXetNghiem`, `frmPhieuXetNghiem`, `frmMauXetNghiem`, `frmKetQuaXetNghiem`, `frmHoaDon`, `frmTaiKhoan`, `frmTraCuu`, `frmThongKe`) (`12/12 PASS`).
 - **`R04` (Bảo vệ dữ liệu lịch sử):** `NV01` và `XN01` có `CoThamChieu = true`; chặn xóa `P01`, `M01`, `K01`, `HD01` (`6/6 PASS`).
@@ -66,7 +66,7 @@ Thực hiện qua các lớp DAL và logic ứng dụng thực tế:
 
 ## 5. Bằng chứng Backup, Dọn dẹp & Toàn vẹn Database
 
-- **File Backup trước W05:** `D:\Program Files\Microsoft SQL Server\MSSQL16.MSSQLSERVER\MSSQL\Backup\QL_XETNGHIEM_preW05.bak`
+- **File Backup trước W05:** `<Thư mục Backup mặc định của SQL Server>\QL_XETNGHIEM_preW05.bak`
 - **`BACKUP DATABASE [QL_XETNGHIEM]`:** **OK**
 - **`RESTORE VERIFYONLY`:** **OK**
 - **Kiểm tra 7 mã thử sau cleanup (`BN11`, `P04`, `M03`, `M04`, `K04`, `K05`, `HD03`):** tất cả đều có `COUNT(*) = 0`.
