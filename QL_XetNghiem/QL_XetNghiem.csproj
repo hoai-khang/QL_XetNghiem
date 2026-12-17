@@ -1,0 +1,89 @@
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
+    <ProjectGuid>{AC30C755-CA90-4989-B19F-7DCF52179718}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>QL_XetNghiem</RootNamespace>
+    <AssemblyName>QL_XetNghiem</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <Optimize>true</Optimize>
+    <DefineConstants>TRACE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Compile Include="Program.cs" />
+    <Compile Include="DAL\ThongKeDAL.cs" />
+    <Compile Include="Forms\frmThongKe.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\frmThongKe.Designer.cs"><DependentUpon>frmThongKe.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="Forms\frmThongKe.resx"><DependentUpon>frmThongKe.cs</DependentUpon></EmbeddedResource>
+    <Compile Include="DAL\TraCuuDAL.cs" />
+    <Compile Include="Forms\frmTraCuu.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\frmTraCuu.Designer.cs"><DependentUpon>frmTraCuu.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="Forms\frmTraCuu.resx"><DependentUpon>frmTraCuu.cs</DependentUpon></EmbeddedResource>
+    <Compile Include="Models\TaiKhoan.cs" />
+    <Compile Include="Forms\frmTaiKhoan.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\frmTaiKhoan.Designer.cs"><DependentUpon>frmTaiKhoan.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="Forms\frmTaiKhoan.resx"><DependentUpon>frmTaiKhoan.cs</DependentUpon></EmbeddedResource>
+    <Compile Include="Models\HoaDon.cs" />
+    <Compile Include="DAL\HoaDonDAL.cs" />
+    <Compile Include="Forms\frmHoaDon.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\frmHoaDon.Designer.cs"><DependentUpon>frmHoaDon.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="Forms\frmHoaDon.resx"><DependentUpon>frmHoaDon.cs</DependentUpon></EmbeddedResource>
+    <Compile Include="Models\KetQuaXetNghiem.cs" />
+    <Compile Include="DAL\KetQuaXetNghiemDAL.cs" />
+    <Compile Include="Forms\frmKetQuaXetNghiem.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\frmKetQuaXetNghiem.Designer.cs"><DependentUpon>frmKetQuaXetNghiem.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="Forms\frmKetQuaXetNghiem.resx"><DependentUpon>frmKetQuaXetNghiem.cs</DependentUpon></EmbeddedResource>
+    <Compile Include="Models\MauXetNghiem.cs" />
+    <Compile Include="DAL\MauXetNghiemDAL.cs" />
+    <Compile Include="Forms\frmMauXetNghiem.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\frmMauXetNghiem.Designer.cs"><DependentUpon>frmMauXetNghiem.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="Forms\frmMauXetNghiem.resx"><DependentUpon>frmMauXetNghiem.cs</DependentUpon></EmbeddedResource>
+    <Compile Include="Models\PhieuXetNghiem.cs" />
+    <Compile Include="Models\ChiTietPhieuXetNghiem.cs" />
+    <Compile Include="DAL\PhieuXetNghiemDAL.cs" />
+    <Compile Include="Forms\frmPhieuXetNghiem.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\frmPhieuXetNghiem.Designer.cs"><DependentUpon>frmPhieuXetNghiem.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="Forms\frmPhieuXetNghiem.resx"><DependentUpon>frmPhieuXetNghiem.cs</DependentUpon></EmbeddedResource>
+    <Compile Include="Models\LoaiXetNghiem.cs" />
+    <Compile Include="DAL\LoaiXetNghiemDAL.cs" />
+    <Compile Include="Forms\frmLoaiXetNghiem.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\frmLoaiXetNghiem.Designer.cs"><DependentUpon>frmLoaiXetNghiem.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="Forms\frmLoaiXetNghiem.resx"><DependentUpon>frmLoaiXetNghiem.cs</DependentUpon></EmbeddedResource>
+    <Compile Include="Models\NhanVien.cs" />
+    <Compile Include="DAL\NhanVienDAL.cs" />
+    <Compile Include="Forms\frmNhanVien.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\frmNhanVien.Designer.cs"><DependentUpon>frmNhanVien.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="Forms\frmNhanVien.resx"><DependentUpon>frmNhanVien.cs</DependentUpon></EmbeddedResource>
+    <Compile Include="Models\BenhNhan.cs" />
+    <Compile Include="DAL\BenhNhanDAL.cs" />
+    <Compile Include="Forms\frmBenhNhan.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\frmBenhNhan.Designer.cs"><DependentUpon>frmBenhNhan.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="Forms\frmBenhNhan.resx"><DependentUpon>frmBenhNhan.cs</DependentUpon></EmbeddedResource>
+    <Compile Include="Forms\frmDangNhap.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\frmDangNhap.Designer.cs"><DependentUpon>frmDangNhap.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="Forms\frmDangNhap.resx"><DependentUpon>frmDangNhap.cs</DependentUpon></EmbeddedResource>
+    <Compile Include="Models\UserSession.cs" />
+    <Compile Include="DAL\TaiKhoanDAL.cs" />
+    <Compile Include="DAL\Database.cs" />
+    <Compile Include="Forms\frmMain.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\frmMain.Designer.cs"><DependentUpon>frmMain.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="Forms\frmMain.resx"><DependentUpon>frmMain.cs</DependentUpon></EmbeddedResource>
+    <None Include="App.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
